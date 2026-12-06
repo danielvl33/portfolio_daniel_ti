@@ -1,4 +1,4 @@
-/* CYBER OPS — interações locais, sem envio de dados a serviços externos. */
+/* NEXUS TECH — interações locais, sem envio de dados a serviços externos. */
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -67,6 +67,8 @@ document.addEventListener("visibilitychange", () => {
     if (document.hidden) video.pause();
     else if (video.dataset.inView === "true") playAmbientVideo(video);
   });
+  if (document.hidden) stopTerminalDemo();
+  else if (!document.body.classList.contains("motion-paused")) startTerminalDemo();
 });
 
 if ("IntersectionObserver" in window) {
@@ -95,6 +97,67 @@ $("#skills").innerHTML = SKILLS.map(skill => `
     <div class="tag-list">${skill.tags.map(tag => `<span>${escapeHTML(tag)}</span>`).join("")}</div>
     ${skill.note ? `<p class="skill-note">${escapeHTML(skill.note)}</p>` : ""}
   </article>`).join("");
+
+const terminalCode = $("#terminalCode");
+let terminalTimer;
+let terminalDemoIndex = 0;
+function createTerminalLine(line) {
+  const span = document.createElement("span");
+  span.className = `term-line term-${line.type}`;
+  if (line.type === "cmd") {
+    const prompt = document.createElement("span");
+    prompt.className = "term-prompt";
+    prompt.textContent = "$";
+    span.append(prompt, document.createTextNode(" "));
+  }
+  const text = document.createTextNode("");
+  span.appendChild(text);
+  return { span, text };
+}
+function renderTerminalDemo(demo) {
+  terminalCode.replaceChildren();
+  demo.lines.forEach(line => {
+    const { span, text } = createTerminalLine(line);
+    text.textContent = line.text;
+    terminalCode.appendChild(span);
+  });
+}
+function stopTerminalDemo() {
+  clearTimeout(terminalTimer);
+  renderTerminalDemo(TERMINAL_DEMOS[terminalDemoIndex]);
+}
+function startTerminalDemo() {
+  clearTimeout(terminalTimer);
+  if (reducedMotion || document.hidden || document.body.classList.contains("motion-paused")) {
+    renderTerminalDemo(TERMINAL_DEMOS[terminalDemoIndex]);
+    return;
+  }
+  const demo = TERMINAL_DEMOS[terminalDemoIndex];
+  terminalCode.replaceChildren();
+  let lineIndex = 0;
+  function typeNextLine() {
+    if (lineIndex >= demo.lines.length) {
+      terminalDemoIndex = (terminalDemoIndex + 1) % TERMINAL_DEMOS.length;
+      terminalTimer = setTimeout(startTerminalDemo, 2200);
+      return;
+    }
+    const line = demo.lines[lineIndex];
+    const { span, text } = createTerminalLine(line);
+    terminalCode.appendChild(span);
+    let characterIndex = 0;
+    function typeNextCharacter() {
+      if (characterIndex < line.text.length) {
+        text.textContent += line.text[characterIndex++];
+        terminalTimer = setTimeout(typeNextCharacter, line.type === "cmd" ? 32 : 14);
+        return;
+      }
+      lineIndex++;
+      terminalTimer = setTimeout(typeNextLine, line.type === "cmd" ? 220 : 100);
+    }
+    typeNextCharacter();
+  }
+  typeNextLine();
+}
 
 /* Catálogo com filtros; imagens recebidas são referências, não evidência de uso pessoal. */
 const filters = $("#gearFilters");
@@ -172,27 +235,27 @@ function renderAcademicCards() {
       <div class="academy-details">
         <div class="academy-detail-grid">
           <div>
-            <h5>O que é</h5>
+            <h5>Contexto geral</h5>
             <p>${escapeHTML(item.whatIs)}</p>
           </div>
           <div>
-            <h5>Conceitos relacionados</h5>
+            <h5>Conceitos de referência</h5>
             <ul>${item.concepts.map(concept => `<li>${escapeHTML(concept)}</li>`).join("")}</ul>
           </div>
         </div>
         <div class="academy-detail-grid">
           <div>
-            <h5>Aplicação profissional</h5>
+            <h5>Exemplo de aplicação (não experiência)</h5>
             <p>${escapeHTML(item.practice)}</p>
           </div>
           <div>
-            <h5>Relação com a formação</h5>
+            <h5>Conexões de estudo</h5>
             <p>${escapeHTML(item.professional)}</p>
           </div>
         </div>
         <div class="academy-foot">
           <div>
-            <h5>Relação com a área</h5>
+            <h5>Conexão com a área</h5>
             <p>${escapeHTML(item.relation)}</p>
           </div>
           <div class="academy-techs">${item.technologies.map(tech => `<span>${escapeHTML(tech)}</span>`).join("")}</div>
@@ -213,7 +276,7 @@ function renderAcademicCards() {
 buildAcademicFilters();
 renderAcademicCards();
 $("#heroStats").innerHTML = [
-  { value: PERFIL.semestresCursados, label: "semestres cursados" },
+  { value: PERFIL.semestresCursados, label: "semestres concluídos" },
   { value: ACADEMIC.length, label: "temas de estudo" },
   { value: PROJECTS.length, label: "cenários de laboratório" }
 ].map(stat => `<div class="hero-stat"><strong>${escapeHTML(stat.value)}</strong><span>${escapeHTML(stat.label)}</span></div>`).join("");
@@ -492,11 +555,14 @@ function setMotion(enabled) {
     if (enabled && video.dataset.inView === "true" && !document.hidden) playAmbientVideo(video);
     else video.pause();
   });
+  if (enabled) startTerminalDemo();
+  else stopTerminalDemo();
   if (enabled && !reducedMotion) monitorTimer = setInterval(updateMonitor, 2000);
 }
 if (reducedMotion) {
   document.body.classList.add("motion-paused");
   motionButton.hidden = true;
+  renderTerminalDemo(TERMINAL_DEMOS[0]);
 } else {
   motionButton.addEventListener("click", () => setMotion(document.body.classList.contains("motion-paused")));
   setMotion(true);

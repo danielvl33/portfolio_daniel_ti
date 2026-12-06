@@ -1,16 +1,16 @@
-/* Conteúdo do portfólio CYBER OPS. Mantenha fatos e demonstrações identificados. */
+/* Conteúdo do portfólio NEXUS TECH. Mantenha fatos e demonstrações identificados. */
 const PERFIL = {
   nome: "Daniel Lopes Soares",
-  area: "Especialista em Redes e Infraestrutura de TI",
+  area: "Técnico de Redes / Suporte de TI",
   localizacao: "Guanambi — Bahia — Brasil",
   whatsapp: "5573998667504",
   telefone: "(73) 99866-7504",
   email: "danielvl12349@gmail.com",
   github: "https://github.com/danielvl33",
   portfolio: "https://danielvl33.github.io/portfolio_daniel_ti/",
-  instituicao: "Afya",
-  formacao: "Graduação em Redes de Computadores — em andamento",
-  semestres: "5 semestres cursados",
+  instituicao: "Afya — Centro Universitário",
+  formacao: "Tecnólogo em Redes de Computadores — em andamento",
+  semestres: "4º período · 5 semestres concluídos",
   semestresCursados: 5,
   curriculo: ""
 };
@@ -21,7 +21,34 @@ const SKILLS = [
   { title: "Segurança e conectividade", icon: "03", category: "SEGURANÇA", tags: ["Firewall", "Controle de banda", "Bloqueio de sites", "Balanceamento de links", "Redundância", "Segmentação de rede"] },
   { title: "Suporte técnico", icon: "04", category: "SUPORTE", tags: ["Windows", "Configuração de impressoras", "Compartilhamento em rede", "Diagnóstico de conectividade", "GLPI", "Computadores e periféricos"] },
   { title: "Monitoramento", icon: "05", category: "EM DESENVOLVIMENTO", tags: ["Zabbix — estudos em andamento", "Disponibilidade", "Latência", "Análise de conectividade"] },
-  { title: "Desenvolvimento", icon: "06", category: "CONHECIMENTOS", tags: ["HTML", "CSS", "JavaScript", "GitHub Pages"], note: "Conhecimentos complementares; não apresentados como experiência profissional avançada." }
+  { title: "Desenvolvimento", icon: "06", category: "CONHECIMENTOS", tags: ["HTML", "CSS", "JavaScript", "Python", "C", "Java", "GitHub Pages"], note: "Conhecimentos complementares; não apresentados como experiência profissional avançada." }
+];
+
+const TERMINAL_DEMOS = [
+  {
+    lang: "Python",
+    lines: [
+      { type: "cmd", text: "python3 demo_connectivity.py --sample" },
+      { type: "out", text: "Modo demonstração ativado." },
+      { type: "out", text: "Nenhuma rede ou equipamento foi consultado." }
+    ]
+  },
+  {
+    lang: "C",
+    lines: [
+      { type: "cmd", text: "gcc exemplo.c -o exemplo && ./exemplo" },
+      { type: "out", text: "Executando dados estáticos de exemplo..." },
+      { type: "out", text: "Nenhum teste de rede foi executado." }
+    ]
+  },
+  {
+    lang: "Java",
+    lines: [
+      { type: "cmd", text: "javac DemoMonitor.java && java DemoMonitor" },
+      { type: "out", text: "Painel de demonstração inicializado." },
+      { type: "out", text: "Sem coleta de telemetria." }
+    ]
+  }
 ];
 
 const GEAR_CATEGORIES = ["Todos", "Roteamento", "Segurança", "Wi-Fi", "Infraestrutura", "Fibra óptica", "Servidores", "Ferramentas", "Suporte"];
@@ -112,36 +139,6 @@ const ACADEMIC = [
     relation: "Relaciona-se diretamente com desenvolvimento, lógica de programação, gestão de dados e organização de sistemas digitais.",
     technologies: ["Algoritmos", "Programação", "Ordenação", "Estruturas lógicas", "Manipulação de dados"],
     theme: "dados"
-  },
-  {
-    id: "esg",
-    title: "ESG",
-    code: "ON.A - 499768",
-    area: "Governança e auditoria",
-    icon: "ESG",
-    summary: "Sustentabilidade, responsabilidade social e governança aplicada à tecnologia.",
-    whatIs: "ESG reúne critérios ambientais, sociais e de governança para orientar práticas responsáveis e sustentáveis dentro das organizações.",
-    concepts: ["Sustentabilidade ambiental", "Responsabilidade social", "Governança corporativa", "Ética empresarial", "Consumo consciente de recursos", "Descarte correto de equipamentos eletrônicos"],
-    practice: "Na tecnologia, ESG envolve eficiência energética, uso consciente de recursos, manutenção de equipamentos e responsabilidade no descarte e uso de tecnologia.",
-    professional: "Esses princípios reforçam a importância da tecnologia sustentável, uso consciente de energia e descarte correto de equipamentos, além de integrar ética à gestão.",
-    relation: "Conecta-se com infraestrutura, manutenção, logística tecnológica, sustentabilidade e responsabilidade corporativa em tecnologia.",
-    technologies: ["Sustentabilidade", "Eficiência energética", "Manutenção", "Gestão responsável", "Descarte eletrônico"],
-    theme: "gestao"
-  },
-  {
-    id: "competencia-relacional",
-    title: "Competência Relacional",
-    code: "-",
-    area: "Processamento e gerenciamento de sistemas",
-    icon: "CR",
-    summary: "Comunicação, trabalho em equipe, inteligência emocional e relacionamento profissional.",
-    whatIs: "Competência relacional refere-se às habilidades de comunicação, cooperação e convívio profissional dentro de equipes e com usuários.",
-    concepts: ["Comunicação profissional", "Relacionamento interpessoal", "Trabalho em equipe", "Inteligência emocional", "Resolução de conflitos", "Colaboração", "Comunicação com usuários e clientes"],
-    practice: "Essas competências são essenciais para trabalhar em suporte técnico, infraestrutura de redes e também em colaboração com gestores, usuários e equipes multidisciplinares.",
-    professional: "Profissionais de TI dependem muito de uma comunicação clara, empatia e capacidade de trabalho em equipe para dar suporte eficiente e manter bons relacionamentos internos.",
-    relation: "Relaciona-se diretamente com suporte, atendimento, gestão de usuários, resolução de conflitos e trabalho em ambientes colaborativos.",
-    technologies: ["Comunicação", "Suporte", "Colaboração", "Pesquisa e resolução", "Atendimento"],
-    theme: "gestao"
   },
   {
     id: "banco-dados",
@@ -286,8 +283,8 @@ const EXPERIENCE = [
 ];
 
 const DOCUMENTS = [
-  { title: "Administrando Banco de Dados", description: "Escola Virtual · curso autoinstrucional · 15 horas · concluído em 05/09/2026.", path: "assets/certificates/administrando-banco-de-dados.pdf", kind: "CERTIFICADO · 15 H", action: "Visualizar ou baixar", icon: "PDF" },
-  { title: "Comunicação Empresarial", description: "Escola Virtual · curso autoinstrucional · 12 horas · concluído em 05/09/2026.", path: "assets/certificates/certificado-de-conclusao.pdf", kind: "CERTIFICADO · 12 H", action: "Visualizar ou baixar", icon: "PDF" },
-  { title: "Microsoft Word 2016 — Básico", description: "Escola Virtual · curso autoinstrucional · 9 horas · concluído em 05/09/2026.", path: "assets/certificates/microsoft-word-2016-basico.pdf", kind: "CERTIFICADO · 9 H", action: "Visualizar ou baixar", icon: "PDF" },
-  { title: "Currículo profissional", description: "O PDF do currículo ainda não foi fornecido.", path: "", kind: "CURRÍCULO PDF", action: "Arquivo não disponível", icon: "CV" }
+  { title: "Network Technician Career Path", description: "Cisco · 70 horas · concluído em 29/11/2026. PDF ainda não disponível neste repositório.", path: "", kind: "CERTIFICADO CISCO · 70 H", action: "PDF não incluído no site", icon: "PDF" },
+  { title: "Introdução à Cibersegurança", description: "Cisco · 5 horas · concluído em 29/11/2026. PDF ainda não disponível neste repositório.", path: "", kind: "CERTIFICADO CISCO · 5 H", action: "PDF não incluído no site", icon: "PDF" },
+  { title: "Conceitos Básicos de Redes", description: "Cisco · 42 horas · concluído em 27/11/2026. PDF ainda não disponível neste repositório.", path: "", kind: "CERTIFICADO CISCO · 42 H", action: "PDF não incluído no site", icon: "PDF" },
+  { title: "Currículo profissional", description: "O currículo foi fornecido na conversa, mas o PDF não está disponível nos arquivos deste site.", path: "", kind: "CURRÍCULO PDF", action: "PDF não incluído no site", icon: "CV" }
 ];
