@@ -284,8 +284,12 @@ const EXPERIENCE = [
 ];
 
 const DOCUMENTS = [
-  { title: "Network Technician Career Path", description: "Cisco · 70 horas · concluído em 11/2026. PDF ainda não disponível neste repositório.", path: "", kind: "CERTIFICADO CISCO · 70 H", action: "PDF não incluído no site", icon: "PDF" },
-  { title: "Introdução à Cibersegurança", description: "Cisco · 5 horas · concluído em 29/11/2026. PDF ainda não disponível neste repositório.", path: "", kind: "CERTIFICADO CISCO · 5 H", action: "PDF não incluído no site", icon: "PDF" },
-  { title: "Conceitos Básicos de Redes", description: "Cisco · 42 horas · concluído em 27/11/2026. PDF ainda não disponível neste repositório.", path: "", kind: "CERTIFICADO CISCO · 42 H", action: "PDF não incluído no site", icon: "PDF" },
+  { title: "Network Technician Career Path", description: "Cisco Networking Academy · 70 horas · concluído em 29/11/2026.", path: "assets/certificates/cisco-network-technician-career-path.pdf", kind: "CERTIFICADO CISCO · 70 H", action: "Abrir certificado PDF", icon: "PDF" },
+  { title: "Exame da trilha de Técnico em Redes", description: "Cisco Networking Academy · concluído em 29/11/2026.", path: "assets/certificates/cisco-exame-trilha-tecnico-redes.pdf", kind: "CERTIFICADO DE EXAME CISCO", action: "Abrir certificado PDF", icon: "PDF" },
+  { title: "Introdução à Cibersegurança", description: "Cisco Networking Academy · 5 horas · concluído em 29/11/2026.", path: "assets/certificates/cisco-introducao-a-ciberseguranca.pdf", kind: "CERTIFICADO CISCO · 5 H", action: "Abrir certificado PDF", icon: "PDF" },
+  { title: "Conceitos Básicos de Redes", description: "Cisco Networking Academy · 42 horas · concluído em 27/11/2026.", path: "assets/certificates/cisco-conceitos-basicos-de-redes.pdf", kind: "CERTIFICADO CISCO · 42 H", action: "Abrir certificado PDF", icon: "PDF" },
+  { title: "Administrando Banco de Dados", description: "Fundação Bradesco — Escola Virtual · 15 horas · concluído em 05/09/2026.", path: "assets/certificates/fundacao-bradesco-administrando-banco-de-dados.pdf", kind: "CERTIFICADO FUNDAÇÃO BRADESCO · 15 H", action: "Abrir certificado PDF", icon: "PDF" },
+  { title: "Microsoft Word 2016 — Básico", description: "Fundação Bradesco — Escola Virtual · 9 horas · concluído em 05/09/2026.", path: "assets/certificates/fundacao-bradesco-microsoft-word-2016-basico.pdf", kind: "CERTIFICADO FUNDAÇÃO BRADESCO · 9 H", action: "Abrir certificado PDF", icon: "PDF" },
+  { title: "Comunicação Empresarial", description: "Fundação Bradesco — Escola Virtual · 12 horas · concluído em 05/09/2026.", path: "assets/certificates/fundacao-bradesco-comunicacao-empresarial.pdf", kind: "CERTIFICADO FUNDAÇÃO BRADESCO · 12 H", action: "Abrir certificado PDF", icon: "PDF" },
   { title: "Currículo profissional", description: "Versão imprimível com informações confirmadas. Use a opção de imprimir do navegador para salvar em PDF.", path: "curriculo.html", kind: "CURRÍCULO IMPRIMÍVEL", action: "Abrir currículo", icon: "CV" }
 ];

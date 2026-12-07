@@ -17,7 +17,7 @@ Portfólio profissional estático em HTML5, CSS3 e JavaScript, compatível com G
 
 - A experiência informada é na WM Saúde (NUTEC — Núcleo GBI), como Técnico de Redes / Suporte de TI, desde 04/2024, em UBS, PSF, policlínicas e hospitais.
 - A formação em Redes de Computadores na Afya — Centro Universitário está em andamento; o conteúdo não declara graduação concluída nem CCNA.
-- Os três certificados Cisco são identificados com carga horária e data confirmadas. Os PDFs não estão disponíveis neste repositório, portanto não há links falsos de download.
+- Quatro certificados Cisco e três da Fundação Bradesco têm PDFs vinculados nos cartões. O certificado do exame da trilha de Técnico em Redes é distinto do curso Network Technician Career Path de 70 horas.
 - Os temas acadêmicos são referências de estudo, não ementas oficiais nem afirmações de histórico cursado.
 - Projetos e diagramas são classificados como demonstrativos ou estudos; não são apresentados como instalações profissionais.
 - Métricas do Cyber Monitor são fictícias e geradas no navegador; nenhuma rede ou equipamento real é consultado.
