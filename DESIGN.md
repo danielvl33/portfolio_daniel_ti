@@ -1,213 +1,162 @@
 ---
-name: NEXUS TECH
-description: Portfólio profissional de redes e infraestrutura apresentado como caderno técnico de campo.
+name: CYBER OPS
+description: Portfólio profissional de redes e infraestrutura apresentado como uma central de operações original e demonstrativa.
 colors:
-  paper: "#f2efe4"
-  paper-light: "#fbf9f1"
-  paper-shade: "#e7e3d7"
-  paper-blue: "#e2ebef"
-  paper-sage: "#dce4e4"
-  paper-soft: "#e0e7e4"
-  paper-contact: "#dce5e4"
-  paper-diagram: "#f4f2e9"
-  paper-warning: "#f1c291"
-  ink: "#172a36"
-  ink-soft: "#354a56"
-  muted: "#52646e"
-  muted-strong: "#657681"
-  blue: "#1b5a9b"
-  blue-dark: "#144779"
-  blue-wash: "rgba(27, 90, 155, .08)"
-  blue-grid: "rgba(27, 90, 155, .07)"
-  orange: "#e46f3d"
-  orange-dark: "#a64c27"
-  orange-light: "#f1a36f"
-  mint: "#91d6d1"
-  dark-panel: "#213946"
-  dark-text: "#d6e0e1"
-  white: "#fff"
-  rule: "rgba(23, 42, 54, .2)"
-  rule-soft: "rgba(23, 42, 54, .1)"
-  rule-dark: "rgba(242, 239, 228, .28)"
-  shadow-low: "rgba(23, 42, 54, .1)"
-  shadow-card: "rgba(23, 42, 54, .12)"
-  backdrop: "rgba(23, 42, 54, .62)"
-  overlay-ink: "rgba(23, 42, 54, .9)"
-  focus-soft: "rgba(27, 90, 155, .08)"
-  scrollbar: "#9aa8a6"
+  void: "#050913"
+  navy: "#08111e"
+  panel: "#0b1726"
+  panel-raised: "#102033"
+  text: "#eaf3fb"
+  muted: "#a4b8ca"
+  quiet: "#8199ae"
+  cyan: "#4bd8ff"
+  blue: "#438dff"
+  amber: "#ffcb71"
+  green: "#63e3b0"
+  line: "rgba(130, 178, 213, .19)"
+  line-strong: "rgba(86, 199, 240, .42)"
 typography:
   display:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "clamp(4.5rem, 8vw, 7.6rem)"
+    fontFamily: "Oxanium, Arial Narrow, sans-serif"
+    fontSize: "clamp(3.2rem, 7vw, 6rem)"
     fontWeight: 700
-    lineHeight: 0.82
+    lineHeight: 0.99
     letterSpacing: "-0.045em"
   headline:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "clamp(2.8rem, 5vw, 4.5rem)"
-    fontWeight: 700
-    lineHeight: 0.92
-    letterSpacing: "-0.02em"
+    fontFamily: "Oxanium, Arial Narrow, sans-serif"
+    fontSize: "clamp(2rem, 4vw, 3.35rem)"
+    fontWeight: 600
+    lineHeight: 1.08
+    letterSpacing: "-0.035em"
   title:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "1.45rem"
-    fontWeight: 700
-    lineHeight: 1.1
+    fontFamily: "Oxanium, Arial Narrow, sans-serif"
+    fontSize: "1.18rem"
+    fontWeight: 600
+    lineHeight: 1.25
   body:
-    fontFamily: "Source Sans 3, Segoe UI, sans-serif"
+    fontFamily: "Barlow, Arial, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
-    lineHeight: 1.6
+    lineHeight: 1.65
   label:
-    fontFamily: "Source Sans 3, Segoe UI, sans-serif"
-    fontSize: "0.68rem"
-    fontWeight: 700
+    fontFamily: "Oxanium, Arial Narrow, sans-serif"
+    fontSize: "0.62rem"
+    fontWeight: 600
     lineHeight: 1.4
-    letterSpacing: "0.12em"
+    letterSpacing: "0.09em"
 rounded:
-  button: "2px"
+  button: "0px"
   dot: "50%"
 components:
   button-primary:
-    backgroundColor: "{colors.blue}"
-    textColor: "{colors.white}"
-    rounded: "{rounded.button}"
-    padding: "0.65rem 1rem"
+    backgroundColor: "{colors.cyan}"
+    textColor: "{colors.void}"
+    padding: "0.72rem 1rem"
     height: "46px"
-  button-primary-hover:
-    backgroundColor: "{colors.blue-dark}"
-    textColor: "{colors.white}"
   button-secondary:
-    backgroundColor: "{colors.paper-light}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.button}"
-    padding: "0.65rem 1rem"
-  content-card:
-    backgroundColor: "{colors.paper-light}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.panel}"
+    textColor: "{colors.text}"
+    padding: "0.72rem 1rem"
+  content-panel:
+    backgroundColor: "{colors.panel}"
+    textColor: "{colors.text}"
   terminal-demo:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.dark-text}"
+    backgroundColor: "{colors.void}"
+    textColor: "{colors.text}"
 ---
 
-# Design System: NEXUS TECH
+# Design System: CYBER OPS
 
 ## Overview
 
-**Creative North Star: “Caderno Técnico de Campo”**
+**Creative North Star: “Central de Operações de Rede”**
 
-NEXUS TECH presents Daniel's confirmed network and IT-support experience as a clear field notebook: annotated diagrams, concise technical notes, and evidence kept distinct from study topics and demonstrations. Visitors should understand the professional role quickly, explore references and academic themes without mistaking them for work history, then reach verified contact links.
+CYBER OPS apresenta a experiência confirmada de Daniel Lopes Soares com a clareza de uma interface técnica de operações: nome e atuação à vista, rede ilustrada sem simular conexão real, contexto profissional separado de estudos e demonstrações, e contato profissional direto.
 
-Warm paper, graphite ink, cobalt-blue routing marks, and signal-orange annotations replace the former dark operations-console aesthetic. The interface is editorial and tactile, but remains a practical portfolio rather than a fictional monitoring system.
+A direção escura foi solicitada pelo briefing: preto e azul-marinho profundo, azul elétrico e ciano, brilho moderado e painéis precisos. Diagramas SVG próprios dão identidade ao primeiro viewport; a linguagem de monitoramento é aplicada somente onde o painel está explicitamente identificado como simulação.
 
-**Key Characteristics:**
-- An annotated network diagram anchors the first viewport.
-- Warm paper surfaces carry professional content; dark panels are reserved for code and simulated monitoring.
-- Cobalt-blue marks navigation and technical relationships; orange marks emphasis and status.
-- Facts, reference imagery, learning topics, and simulated output are labeled according to their evidence.
+**Modo da superfície:** Experience — a interface deve deixar o trabalho e os fatos do profissional liderarem a apresentação.
+
+**Princípios visuais:**
+- Topologia de rede original, como ilustração conceitual, nunca como status operacional.
+- Hierarquia tipográfica e contraste sustentam leitura profissional; efeitos não competem com o conteúdo.
+- Ciano destaca ações e relações técnicas; azul identifica caminhos de rede; âmbar marca demonstrações e ressalvas.
+- Seções distinguem experiência confirmada, conhecimentos complementares, estudos, referências visuais e dados fictícios.
+- Imagens de referência não são retratadas como propriedade, instalação ou prova de atuação.
 
 ## Colors
 
-The CSS custom properties in `style.css` are the source of truth. Paper and graphite provide the reading surfaces; blue and orange organize attention rather than decorate every component.
+As custom properties no início de `style.css` são a fonte de verdade. Os valores RGBA usados em bordas, camadas e fundos são transparências derivadas da paleta abaixo, não cores de status independentes.
 
-### Primary
-- **Cobalt blue** (`blue`, `#1b5a9b`): links, controls, diagram connections, and selected states.
-- **Deep blue** (`blue-dark`, `#144779`): hover state for primary actions.
+### Base
+- **Void** (`--void`, `#050913`): fundo principal e superfícies mais profundas.
+- **Navy** (`--navy`, `#08111e`): áreas de navegação e conteúdo.
+- **Panel** (`--panel`, `#0b1726`): cartões e agrupamentos de conteúdo.
+- **Panel raised** (`--panel-raised`, `#102033`): superfície de foco e ênfase.
 
-### Secondary
-- **Signal orange** (`orange`, `#e46f3d`): small emphasis, markers, and progress.
-- **Burnt orange** (`orange-dark`, `#a64c27`): readable orange text on light paper.
-- **Soft orange** (`orange-light`, `#f1a36f`): accents on dark panels.
-- **Mint** (`mint`, `#91d6d1`): simulated output and status details on dark panels.
-
-### Neutral
-- **Field paper** (`paper`, `#f2efe4`): page background.
-- **Light paper** (`paper-light`, `#fbf9f1`): cards and raised reading surfaces.
-- **Paper shade** (`paper-shade`, `#e7e3d7`): catalog and document section backgrounds.
-- **Graphite ink** (`ink`, `#172a36`): primary text and dark terminal background.
-- **Soft ink** (`ink-soft`, `#354a56`): secondary body copy.
-- **Muted ink** (`muted`, `#52646e`): metadata and supporting copy on light surfaces.
-- **Dark panel** (`dark-panel`, `#213946`): terminal and monitoring headers.
-- **Dark text** (`dark-text`, `#d6e0e1`): readable text on dark panels.
-- **Rules, washes, and shadows** use the alpha values recorded in the frontmatter and CSS variables. Do not use translucent rules as text colors.
+### Texto e ação
+- **Text** (`--text`, `#eaf3fb`): texto principal em fundo escuro.
+- **Muted** (`--muted`, `#a4b8ca`): texto secundário e descrições.
+- **Quiet** (`--quiet`, `#8199ae`): metadados; não usar em texto longo.
+- **Cyan** (`--cyan`, `#4bd8ff`): ações, links, seleção e sinalização de rede.
+- **Blue** (`--blue`, `#438dff`): conexões e acentos secundários.
+- **Amber** (`--amber`, `#ffcb71`): rótulos de demonstração e ressalvas.
+- **Green** (`--green`, `#63e3b0`): estado visual não operacional em componentes demonstrativos.
 
 ## Typography
 
-**Display Font:** Barlow Condensed, with Arial Narrow and sans-serif fallbacks<br>
-**Body Font:** Source Sans 3, with Segoe UI and sans-serif fallbacks
+**Display Font:** Oxanium, com Arial Narrow e sans-serif como fallbacks<br>
+**Body Font:** Barlow, com Arial e sans-serif como fallbacks
 
-**Character:** The condensed display face gives the portfolio an editorial, field-notebook voice; the body face keeps dense technical descriptions readable.
+Oxanium dá assinatura técnica a títulos e labels curtos; Barlow mantém textos corridos, descrições e controles confortáveis de ler. Código usa apenas uma pilha monospace de sistema.
 
 ### Hierarchy
-- **Display** (700, `clamp(4.5rem, 8vw, 7.6rem)`, line-height 0.82): the name in the hero.
-- **Headline** (700, `clamp(2.8rem, 5vw, 4.5rem)`, line-height 0.92): section headings.
-- **Title** (700, approximately 1.45rem): cards and technical content.
-- **Body** (400, 1rem, line-height 1.6): primary reading.
-- **Label** (700, 0.68rem, line-height 1.4, letter-spacing 0.12em): section metadata and status labels.
+- **Display:** 700, `clamp(3.2rem, 7vw, 6rem)`, line-height 0.99; nome no hero.
+- **Headline:** 600, `clamp(2rem, 4vw, 3.35rem)`, line-height 1.08; títulos de seção.
+- **Title:** 600, aproximadamente 1.18rem; projetos, cartões e conteúdo técnico.
+- **Body:** 400, 1rem, line-height 1.65; leitura e descrições.
+- **Label:** 600, aproximadamente 0.62rem, tracking 0.09em; dados auxiliares e status.
 
-Use the condensed display face for hierarchy and the body face for sustained reading, labels, and controls. Code uses a system monospace stack only in the terminal demonstration.
+Evite parágrafos longos em caixa alta ou tracking amplo. Em telas pequenas, preserve nomes e links sem truncamento.
 
 ## Layout
 
-The page uses a centered content axis capped at 1320px, with fluid side padding. The hero pairs the professional introduction with an annotated network diagram; below it, broad sections separate experience, competencies, equipment references, academic themes, projects, simulated monitoring, documents, and contact.
+O conteúdo usa eixo central de até 1240px e gutters fluídos. O hero combina introdução profissional e diagrama conceitual; as seções seguintes isolam sobre, competências, equipamentos, temas acadêmicos, projetos, painel demonstrativo, experiência, formação e contato.
 
-The navigation is sticky and collapses into an explicitly controlled mobile menu. The main grids reduce columns at 1160px, 900px, 760px, and 520px; at narrow widths, dense content becomes a single column and equipment filters remain horizontally scrollable. Academic cards and diagrams retain their dedicated search, filter, expand, and selection controls.
+A navegação permanece sticky e abre menu controlado por botão em telas estreitas. Grades passam de três para duas e uma coluna conforme o espaço disponível. Diagramas podem rolar horizontalmente dentro do próprio palco em telas menores, sem ampliar a página.
 
-## Elevation & Depth
+## Elevation and Shapes
 
-Depth comes primarily from paper-tone changes and fine borders. Hard offset shadows are used sparingly to make the hero monitor and contact card feel like notes placed on a work surface; keep them attached to those components rather than applying a generic shadow to every card. Dark surfaces distinguish the terminal and simulated observability panel.
+As superfícies profundas variam por tom, borda fina e recorte geométrico; blur fica restrito à navegação sticky e ao backdrop do diálogo ampliado. Sombras deslocadas são reservadas ao cartão de contato e ao botão voltar ao topo. Cards não usam um efeito de halo genérico.
 
-### Shadow Vocabulary
-- **Inset monitor:** `.hero-monitor` uses `4px 4px 0 var(--shadow-low)`.
-- **Contact card:** `.contact-card` uses `7px 7px 0 var(--shadow-card)`.
-
-## Shapes
-
-Content panels and filters are predominantly square-cornered. Buttons use a restrained 2px radius; tiny status dots are circular. Prefer thin rules and clear rectangular groupings over pills, glass effects, or decorative rounded containers.
+Painéis e botões têm cantos quadrados. Pontos de status são circulares. Use espaços vazios e bordas como hierarquia, não pilhas de painéis dentro de painéis.
 
 ## Components
 
-### Buttons
-- Primary actions use cobalt with white text; hover uses deep blue.
-- Secondary actions use light paper and graphite text with a fine border.
-- Focus uses the shared high-visibility orange outline.
+### Actions and navigation
+- Ação primária em ciano com texto escuro; ações secundárias em painel escuro com contorno.
+- Links externos indicam destino; foco por teclado tem outline visível.
+- Menu mobile expõe estado expandido, fecha ao selecionar link e fecha com Escape.
+- Indicador de progresso e botão de retorno ao topo não substituem a navegação semântica.
 
-### Chips
-- Filters use rectangular controls with visible borders and `aria-pressed` or an equivalent selected state.
-- Equipment filters can scroll horizontally on narrow screens.
+### Competencies and projects
+- Cada competência exibe contexto: experiência informada, conhecimento complementar ou estudo em andamento.
+- Projetos demonstrativos e estudos são grupos distintos. Cada cartão expansível apresenta objetivo, arquitetura, referências, descrição, tecnologias e status.
+- Experiência profissional é apresentada em timeline textual; nenhuma métrica ou resultado é inventado.
 
-### Cards / Containers
-- Content cards use light paper, a fine graphite rule, and compact technical metadata.
-- Academic cards are expandable and searchable; their topics are not presented as official syllabi or verified course history.
+### Academic topics
+- Os 11 temas correlatos são pesquisáveis, filtráveis e expansíveis.
+- Conteúdo de apoio não é descrito como ementa oficial nem como histórico cursado.
 
-### Inputs / Fields
-The academic search field uses a light-paper background, graphite text, a fine border, and the shared visible focus outline.
+### Diagrams and monitoring
+- Diagramas são SVGs originais, responsivos e navegáveis por cenários.
+- O Cyber Monitor exibe indicadores explicitamente fictícios. Não representa conexão com rede ou dispositivo real.
+- Terminal, QR Code e métricas são gerados no navegador; o terminal não executa comandos e o QR não envia dados a terceiros.
 
-### Navigation
-The sticky navigation becomes a button-controlled menu on mobile; links close it after selection. The menu button exposes its expanded state and controls its menu.
+### Motion and accessibility
+- Movimento é discreto e respeita `prefers-reduced-motion`; o controle de pausa interrompe animações e atualizações demonstrativas.
+- Conteúdo e ações são semânticos, as imagens têm dimensões e texto alternativo, e a página oferece link para pular ao conteúdo.
 
-### Diagrams
-The hero topology and selectable network diagrams are responsive SVGs. They communicate illustrative architectures only; never imply that they depict a specific installation or live network.
-
-### Terminal Demonstration
-The terminal cycles through illustrative Python, C, and Java examples. It does not execute commands, query equipment, or show real measurements. The pause control stops the animation; reduced-motion mode presents a static example.
-
-### Observability Panels
-The dashboard is a visual simulation. Keep its demonstration labeling visible and do not imply that changing values come from a real network.
-
-### Digital Contact Card
-The card exposes the confirmed WhatsApp, email, and GitHub links and a locally generated QR code for the supplied WhatsApp URL. Do not add contact details or provide a download link to a file that is not present.
-
-## Do's and Don'ts
-
-### Do:
-- Preserve the distinction between confirmed experience, academic themes, reference equipment, studies, and simulated content.
-- Keep diagrams and terminal output responsive, keyboard-accessible, and understandable without animation.
-- Use the established paper, graphite, cobalt, and orange palette with semantic restraint.
-- Keep verified contact links actionable and the missing résumé or certificate PDFs clearly unavailable.
-
-### Don't:
-- Present simulated metrics or terminal output as live telemetry, execution, or professional results.
-- Claim ownership or hands-on use of equipment from reference images.
-- Turn academic topics into official course descriptions or claims of completed coursework.
-- Reintroduce the superseded dark console aesthetic, decorative glow, or unsupported professional claims.
+### Printable résumé
+- O currículo é uma página HTML imprimível com uma ação real de imprimir/salvar como PDF.
+- A folha impressa usa alto contraste e omite o botão; PDFs de certificados ausentes não recebem links fictícios.

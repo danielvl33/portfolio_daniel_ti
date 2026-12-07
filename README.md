@@ -1,32 +1,33 @@
-# NEXUS TECH — Daniel Lopes Soares
+# CYBER OPS — Daniel Lopes Soares
 
-Portfólio profissional estático em HTML5, CSS3 e JavaScript, preparado para GitHub Pages sem etapa de build. A identidade NEXUS TECH usa a linguagem de um caderno de campo técnico: papel claro, tinta grafite, azul-cobalto e laranja de sinalização.
+Portfólio profissional estático em HTML5, CSS3 e JavaScript, compatível com GitHub Pages e sem etapa de build. A interface tem linguagem visual de central de operações de rede, com diagramas próprios, painéis demonstrativos e uma separação explícita entre experiência profissional, referências e estudos.
 
 ## Arquivos
 
-- `index.html`: conteúdo, navegação e metadados.
-- `style.css`: identidade visual responsiva, movimento reduzido e estados de foco.
-- `data.js`: perfil, competências, equipamentos, temas acadêmicos, diagramas, experiência e documentos.
-- `script.js`: filtros, diagramas interativos e ampliáveis, monitor de demonstração e QR Code criado localmente.
-- `DESIGN.md`: identidade visual, tokens e padrões de componentes NEXUS TECH.
-- `assets/`: marca NEXUS TECH, logo institucional Afya, imagens de referência e vídeos decorativos.
+- `index.html`: conteúdo, navegação, metadados e pontos de entrada das interações.
+- `style.css`: identidade visual responsiva, movimento reduzido e foco acessível.
+- `data.js`: perfil, competências, equipamentos, temas acadêmicos, diagramas, projetos, experiência e documentos.
+- `script.js`: filtros, busca acadêmica, diagramas interativos, painel simulado, terminal, progresso de leitura e QR Code local.
+- `curriculo.html`: currículo imprimível; use **Imprimir / salvar como PDF** no navegador para gerar uma cópia.
+- `DESIGN.md`: identidade CYBER OPS, tipografia, paleta e padrões visuais.
+- `PRODUCT.md`: fatos do produto e limites editoriais.
+- `assets/`: marca CYBER OPS, logo institucional Afya e imagens de referência.
 
 ## Integridade do conteúdo
 
-- As imagens em `assets/reference/` são ilustrativas/referências fornecidas. Não comprovam propriedade, uso pessoal, instalação ou atuação profissional; a imagem de ambiente de saúde também não documenta a experiência de Daniel.
-- O explorador de diagramas permite selecionar cenários conceituais e ampliá-los; nenhum diagrama representa uma instalação específica.
-- Os vídeos em `assets/media/` são fundos abstratos sem áudio, não mostram monitoramento nem instalações reais. São carregados quando a seção se aproxima da tela; pôsteres estáticos permanecem como fallback e a preferência por movimento reduzido desativa a reprodução.
-- Todos os valores do painel de monitoramento são gerados no navegador para demonstração; não representam uma rede real.
-- Os conteúdos de `ACADEMIC` são temas correlatos. Sem matriz ou histórico acadêmico, não são atribuídos como disciplinas já cursadas.
-- Os projetos do laboratório são demonstrações ou estudos; não são apresentados como resultados de experiência profissional.
-- WhatsApp e e-mail são os contatos oficiais informados; o perfil GitHub existente no projeto também é mantido. O QR Code é gerado localmente e não consulta serviços externos.
-- A central lista apenas os três certificados Cisco confirmados. Os respectivos PDFs e o currículo não estão incluídos nos arquivos deste site; nenhum link de download é exibido para arquivos ausentes.
-- O portfólio não representa administração dos sistemas hospitalares nem gestão de prontuários.
+- A experiência informada é na WM Saúde (NUTEC — Núcleo GBI), como Técnico de Redes / Suporte de TI, desde 04/2024, em UBS, PSF, policlínicas e hospitais.
+- A formação em Redes de Computadores na Afya — Centro Universitário está em andamento; o conteúdo não declara graduação concluída nem CCNA.
+- Os três certificados Cisco são identificados com carga horária e data confirmadas. Os PDFs não estão disponíveis neste repositório, portanto não há links falsos de download.
+- Os temas acadêmicos são referências de estudo, não ementas oficiais nem afirmações de histórico cursado.
+- Projetos e diagramas são classificados como demonstrativos ou estudos; não são apresentados como instalações profissionais.
+- Métricas do Cyber Monitor são fictícias e geradas no navegador; nenhuma rede ou equipamento real é consultado.
+- Fotografias em `assets/reference/` são apenas referências visuais e não comprovam posse, uso pessoal, instalação ou local de trabalho.
+- O QR Code do WhatsApp é gerado localmente; os links de contato usam apenas os dados fornecidos para o portfólio.
 
 ## Atualização de conteúdo
 
-Edite os dados em `data.js`. Adicione os PDFs confirmados ao repositório antes de criar links de download para eles.
+Edite os dados em `data.js`. Só adicione links para documentos quando os arquivos correspondentes estiverem disponíveis no repositório e confirmados.
 
 ## Publicação no GitHub Pages
 
-Publique o conteúdo desta pasta na raiz do repositório desejado e selecione **Settings → Pages → Deploy from a branch → `main` → `/(root)`**. O site não depende de servidor nem de ferramentas de build.
+Publique o conteúdo desta pasta na raiz do repositório e selecione **Settings → Pages → Deploy from a branch → `main` → `/(root)`**. O site não depende de servidor nem de ferramentas de build.

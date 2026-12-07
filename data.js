@@ -1,4 +1,4 @@
-/* Conteúdo do portfólio NEXUS TECH. Mantenha fatos e demonstrações identificados. */
+/* Conteúdo do portfólio CYBER OPS. Mantenha fatos e demonstrações identificados. */
 const PERFIL = {
   nome: "Daniel Lopes Soares",
   area: "Técnico de Redes / Suporte de TI",
@@ -12,16 +12,17 @@ const PERFIL = {
   formacao: "Tecnólogo em Redes de Computadores — em andamento",
   semestres: "4º período · 5 semestres concluídos",
   semestresCursados: 5,
-  curriculo: ""
+  curriculo: "curriculo.html"
 };
 
 const SKILLS = [
-  { title: "Redes de computadores", icon: "01", category: "REDES", tags: ["TCP/IP", "DHCP", "DNS", "VLAN", "NAT", "Endereçamento IP", "Roteamento", "Switching", "Wi-Fi", "Topologias"] },
-  { title: "Equipamentos e infraestrutura", icon: "02", category: "INFRAESTRUTURA", tags: ["MikroTik", "RB4011", "RB750", "RB760", "Fortinet", "Switches", "Deco M5", "Deco X50", "Access Points", "Cabeamento estruturado"] },
-  { title: "Segurança e conectividade", icon: "03", category: "SEGURANÇA", tags: ["Firewall", "Controle de banda", "Bloqueio de sites", "Balanceamento de links", "Redundância", "Segmentação de rede"] },
-  { title: "Suporte técnico", icon: "04", category: "SUPORTE", tags: ["Windows", "Configuração de impressoras", "Compartilhamento em rede", "Diagnóstico de conectividade", "GLPI", "Computadores e periféricos"] },
-  { title: "Monitoramento", icon: "05", category: "EM DESENVOLVIMENTO", tags: ["Zabbix — estudos em andamento", "Disponibilidade", "Latência", "Análise de conectividade"] },
-  { title: "Desenvolvimento", icon: "06", category: "CONHECIMENTOS", tags: ["HTML", "CSS", "JavaScript", "Python", "C", "Java", "GitHub Pages"], note: "Conhecimentos complementares; não apresentados como experiência profissional avançada." }
+  { title: "Redes TCP/IP", icon: "01", category: "EXPERIÊNCIA INFORMADA", tags: ["TCP/IP", "DHCP", "DNS", "VLAN", "NAT", "Endereçamento IP", "Roteamento", "Switching"] },
+  { title: "MikroTik e infraestrutura", icon: "02", category: "EXPERIÊNCIA INFORMADA", tags: ["MikroTik", "RB4011", "RB750", "RB760", "Switches", "Cabeamento estruturado"] },
+  { title: "Segurança de redes", icon: "03", category: "EXPERIÊNCIA INFORMADA", tags: ["Fortinet", "Firewall", "Controle de banda", "Balanceamento de links", "Redundância", "Segmentação"] },
+  { title: "Wi-Fi e conectividade", icon: "04", category: "EXPERIÊNCIA INFORMADA", tags: ["Wi-Fi", "Access Points", "Deco M5", "Deco X50", "Conectividade entre unidades"] },
+  { title: "Suporte técnico", icon: "05", category: "EXPERIÊNCIA INFORMADA", tags: ["Windows", "Impressoras em rede", "Compartilhamento", "Diagnóstico", "GLPI", "Computadores e periféricos"] },
+  { title: "Monitoramento", icon: "06", category: "ESTUDOS EM ANDAMENTO", tags: ["Zabbix", "Disponibilidade", "Latência", "Análise de conectividade"], note: "Em aprendizado; não apresentado como monitoramento implantado em produção." },
+  { title: "Desenvolvimento", icon: "07", category: "CONHECIMENTOS COMPLEMENTARES", tags: ["HTML", "CSS", "JavaScript", "Python", "C", "Java", "GitHub Pages"], note: "Conhecimentos complementares, sem alegação de experiência avançada." }
 ];
 
 const TERMINAL_DEMOS = [
@@ -283,8 +284,8 @@ const EXPERIENCE = [
 ];
 
 const DOCUMENTS = [
-  { title: "Network Technician Career Path", description: "Cisco · 70 horas · concluído em 29/11/2026. PDF ainda não disponível neste repositório.", path: "", kind: "CERTIFICADO CISCO · 70 H", action: "PDF não incluído no site", icon: "PDF" },
+  { title: "Network Technician Career Path", description: "Cisco · 70 horas · concluído em 11/2026. PDF ainda não disponível neste repositório.", path: "", kind: "CERTIFICADO CISCO · 70 H", action: "PDF não incluído no site", icon: "PDF" },
   { title: "Introdução à Cibersegurança", description: "Cisco · 5 horas · concluído em 29/11/2026. PDF ainda não disponível neste repositório.", path: "", kind: "CERTIFICADO CISCO · 5 H", action: "PDF não incluído no site", icon: "PDF" },
   { title: "Conceitos Básicos de Redes", description: "Cisco · 42 horas · concluído em 27/11/2026. PDF ainda não disponível neste repositório.", path: "", kind: "CERTIFICADO CISCO · 42 H", action: "PDF não incluído no site", icon: "PDF" },
-  { title: "Currículo profissional", description: "O currículo foi fornecido na conversa, mas o PDF não está disponível nos arquivos deste site.", path: "", kind: "CURRÍCULO PDF", action: "PDF não incluído no site", icon: "CV" }
+  { title: "Currículo profissional", description: "Versão imprimível com informações confirmadas. Use a opção de imprimir do navegador para salvar em PDF.", path: "curriculo.html", kind: "CURRÍCULO IMPRIMÍVEL", action: "Abrir currículo", icon: "CV" }
 ];

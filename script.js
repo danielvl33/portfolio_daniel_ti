@@ -1,4 +1,4 @@
-/* NEXUS TECH — interações locais, sem envio de dados a serviços externos. */
+/* CYBER OPS — interações locais, sem envio de dados a serviços externos. */
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -11,7 +11,7 @@ $("#year").textContent = new Date().getFullYear();
 const menuButton = $("#menuToggle");
 const nav = $("#navMenu");
 function setMenu(open) {
-  nav.classList.toggle("open", open);
+  nav.classList.toggle("is-open", open);
   menuButton.setAttribute("aria-expanded", String(open));
   menuButton.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
 }
@@ -28,6 +28,7 @@ function updateReadingProgress() {
   const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
   const progress = scrollableHeight > 0 ? Math.min(1, window.scrollY / scrollableHeight) : 0;
   readingProgress.style.transform = `scaleX(${progress})`;
+  $("#backToTop")?.classList.toggle("is-visible", window.scrollY > 560);
 }
 function scheduleProgressUpdate() {
   if (!progressFrame) progressFrame = requestAnimationFrame(updateReadingProgress);
@@ -67,8 +68,13 @@ document.addEventListener("visibilitychange", () => {
     if (document.hidden) video.pause();
     else if (video.dataset.inView === "true") playAmbientVideo(video);
   });
-  if (document.hidden) stopTerminalDemo();
-  else if (!document.body.classList.contains("motion-paused")) startTerminalDemo();
+  if (document.hidden) {
+    clearInterval(monitorTimer);
+    stopTerminalDemo();
+  } else if (!document.body.classList.contains("motion-paused")) {
+    startTerminalDemo();
+    if (!reducedMotion) monitorTimer = setInterval(updateMonitor, 2000);
+  }
 });
 
 if ("IntersectionObserver" in window) {
@@ -91,10 +97,10 @@ if ("IntersectionObserver" in window) {
 
 /* Competências */
 $("#skills").innerHTML = SKILLS.map(skill => `
-  <article class="skill-item">
-    <div class="skill-card-top"><span class="skill-index">${escapeHTML(skill.icon)}</span><span class="skill-category">${escapeHTML(skill.category)}</span></div>
+  <article class="skill-card">
+    <div class="skill-card-head"><span class="skill-icon" aria-hidden="true">${escapeHTML(skill.icon)}</span><span class="skill-category">${escapeHTML(skill.category)}</span></div>
     <h3>${escapeHTML(skill.title)}</h3>
-    <div class="tag-list">${skill.tags.map(tag => `<span>${escapeHTML(tag)}</span>`).join("")}</div>
+    <div class="skill-tags">${skill.tags.map(tag => `<span>${escapeHTML(tag)}</span>`).join("")}</div>
     ${skill.note ? `<p class="skill-note">${escapeHTML(skill.note)}</p>` : ""}
   </article>`).join("");
 
@@ -164,7 +170,7 @@ const filters = $("#gearFilters");
 const gearGrid = $("#gear");
 let activeFilter = "Todos";
 filters.innerHTML = GEAR_CATEGORIES.map((category, index) =>
-  `<button type="button" class="filter-chip" data-category="${escapeHTML(category)}" aria-pressed="${index === 0}">${escapeHTML(category)}</button>`
+  `<button type="button" class="filter-button" data-category="${escapeHTML(category)}" aria-pressed="${index === 0}">${escapeHTML(category)}</button>`
 ).join("");
 
 function renderGear() {
@@ -206,7 +212,7 @@ let academicFilter = "Todos";
 
 function buildAcademicFilters() {
   academicFilters.innerHTML = ACADEMIC_CATEGORIES.map(category => `
-    <button type="button" class="academy-filter ${category === academicFilter ? "is-active" : ""}" data-area="${escapeHTML(category)}" aria-pressed="${category === academicFilter}">
+    <button type="button" class="academy-filter" data-area="${escapeHTML(category)}" aria-pressed="${category === academicFilter}">
       ${escapeHTML(category)}
     </button>
   `).join("");
@@ -222,55 +228,22 @@ function renderAcademicCards() {
   });
 
   $("#academic").innerHTML = visible.map(item => `
-    <article class="academy-card" data-id="${escapeHTML(item.id)}">
-      <button type="button" class="academy-card-toggle" data-id="${escapeHTML(item.id)}" aria-expanded="false">
-        <span class="academic-top"><span class="academic-icon">${escapeHTML(item.icon)}</span><span class="academic-code">TEMA CORRELATO</span></span>
-        <span class="academy-card-main">
-          <span class="academy-tag">${escapeHTML(item.area)}</span>
-          <strong>${escapeHTML(item.title)}</strong>
-          <small>${escapeHTML(item.summary)}</small>
-        </span>
-        <span class="academy-arrow" aria-hidden="true">+</span>
-      </button>
-      <div class="academy-details">
-        <div class="academy-detail-grid">
-          <div>
-            <h5>Contexto geral</h5>
-            <p>${escapeHTML(item.whatIs)}</p>
-          </div>
-          <div>
-            <h5>Conceitos de referência</h5>
-            <ul>${item.concepts.map(concept => `<li>${escapeHTML(concept)}</li>`).join("")}</ul>
-          </div>
-        </div>
-        <div class="academy-detail-grid">
-          <div>
-            <h5>Exemplo de aplicação (não experiência)</h5>
-            <p>${escapeHTML(item.practice)}</p>
-          </div>
-          <div>
-            <h5>Conexões de estudo</h5>
-            <p>${escapeHTML(item.professional)}</p>
-          </div>
-        </div>
-        <div class="academy-foot">
-          <div>
-            <h5>Conexão com a área</h5>
-            <p>${escapeHTML(item.relation)}</p>
-          </div>
-          <div class="academy-techs">${item.technologies.map(tech => `<span>${escapeHTML(tech)}</span>`).join("")}</div>
-        </div>
+    <details class="academic-card">
+      <summary>
+        <span class="academic-code" aria-hidden="true">${escapeHTML(item.icon)}</span>
+        <span><h4>${escapeHTML(item.title)}</h4><p>${escapeHTML(item.summary)}</p></span>
+        <b aria-hidden="true">+</b>
+      </summary>
+      <div class="academic-detail">
+        <p><strong>Contexto geral:</strong> ${escapeHTML(item.whatIs)}</p>
+        <h5>Conceitos de referência</h5>
+        <ul>${item.concepts.map(concept => `<li>${escapeHTML(concept)}</li>`).join("")}</ul>
+        <p><strong>Exemplo de aplicação (não experiência):</strong> ${escapeHTML(item.practice)}</p>
+        <p><strong>Conexões de estudo:</strong> ${escapeHTML(item.professional)}</p>
+        <p><strong>Relação com a área:</strong> ${escapeHTML(item.relation)}</p>
+        <div class="project-tags">${item.technologies.map(tech => `<span>${escapeHTML(tech)}</span>`).join("")}</div>
       </div>
-    </article>    `).join("") || `<div class="academy-empty">Nenhum tema encontrado para os filtros atuais.</div>`;
-
-  $$(".academy-card-toggle", $("#academic")).forEach(button => {
-    button.addEventListener("click", () => {
-      const card = button.closest(".academy-card");
-      const expanded = card.classList.toggle("is-open");
-      button.setAttribute("aria-expanded", String(expanded));
-      button.querySelector(".academy-arrow").textContent = expanded ? "−" : "+";
-    });
-  });
+    </details>`).join("") || `<div class="academic-empty">Nenhum tema encontrado para os filtros atuais.</div>`;
 }
 
 buildAcademicFilters();
@@ -345,28 +318,38 @@ diagramDialog.addEventListener("click", event => {
   if (event.target === diagramDialog) diagramDialog.close();
 });
 
-/* Experiência e portfólio: nada está classificado como projeto concluído. */
+/* Experiência real e projetos demonstrativos permanecem separados. */
 $("#exp").innerHTML = EXPERIENCE.map(item => `<li>${escapeHTML(item)}</li>`).join("");
-const projectType = { demo: "LABORATÓRIO · DEMONSTRAÇÃO", study: "LABORATÓRIO · ESTUDO EM ANDAMENTO", real: "EXPERIÊNCIA PRÁTICA" };
-$("#proj").innerHTML = PROJECTS.map(project => `
-  <article class="project-item">
-    <span class="project-type type-${escapeHTML(project.type)}">${projectType[project.type]}</span>
-    <h3>${escapeHTML(project.title)}</h3>
-    <p>${escapeHTML(project.description)}</p>
-    <div class="tag-list">${project.tags.map(tag => `<span>${escapeHTML(tag)}</span>`).join("")}</div>
-    <details class="project-details">
-      <summary>Ver ficha técnica</summary>
-      <div class="project-specs">
-        <p><b>OBJETIVO</b>${escapeHTML(project.objective)}</p>
-        <p><b>EQUIPAMENTOS DE REFERÊNCIA</b>${project.equipment.map(escapeHTML).join(" · ")}</p>
-        <p><b>TOPOLOGIA</b>${escapeHTML(project.topology)}</p>
-        <p><b>RESULTADO ESPERADO</b>${escapeHTML(project.result)}</p>
-      </div>
-    </details>
-    ${project.diagram === "monitor"
-      ? `<a href="#monitoramento">Ver painel demonstrativo <span aria-hidden="true">↗</span></a>`
-      : `<a href="#diagramas" data-open-diagram="${escapeHTML(project.diagram)}">Explorar diagrama <span aria-hidden="true">↗</span></a>`}
-  </article>`).join("");
+const projectGroups = [
+  { type: "demo", title: "Projetos demonstrativos", description: "Arquiteturas conceituais e diagramas didáticos; não são implantações reais.", status: "PROJETO DEMONSTRATIVO" },
+  { type: "study", title: "Estudos em andamento", description: "Tópicos de laboratório e aprendizado, sem alegação de operação em produção.", status: "EM DESENVOLVIMENTO" }
+];
+$("#proj").innerHTML = projectGroups.map(group => {
+  const projects = PROJECTS.filter(project => project.type === group.type);
+  if (!projects.length) return "";
+  return `<section class="project-group">
+    <div class="project-group-heading"><h3>${escapeHTML(group.title)}</h3><p>${escapeHTML(group.description)}</p></div>
+    <div class="project-grid">${projects.map(project => `
+      <details class="project-card">
+        <summary>
+          <div><span class="project-type ${group.type === "study" ? "study" : "demo"}">${group.status}</span><h4>${escapeHTML(project.title)}</h4></div>
+          <b aria-hidden="true">+</b>
+          <p>${escapeHTML(project.description)}</p>
+        </summary>
+        <div class="project-details">
+          <p><strong>Status:</strong> ${escapeHTML(group.status)} — não apresentado como instalação real.</p>
+          <p><strong>Objetivo:</strong> ${escapeHTML(project.objective)}</p>
+          <p><strong>Arquitetura:</strong> ${escapeHTML(project.topology)}</p>
+          <p><strong>Referências:</strong> ${project.equipment.map(escapeHTML).join(" · ")}</p>
+          <p><strong>Descrição:</strong> ${escapeHTML(project.result)}</p>
+          <div class="project-tags">${project.tags.map(tag => `<span>${escapeHTML(tag)}</span>`).join("")}</div>
+          ${project.diagram === "monitor"
+            ? `<a class="project-diagram-link" href="#monitoramento">Ver painel demonstrativo <span aria-hidden="true">↗</span></a>`
+            : `<a class="project-diagram-link" href="#diagramas" data-open-diagram="${escapeHTML(project.diagram)}">Explorar diagrama <span aria-hidden="true">↗</span></a>`}
+        </div>
+      </details>`).join("")}</div>
+  </section>`;
+}).join("");
 $("#proj").addEventListener("click", event => {
   const link = event.target.closest("[data-open-diagram]");
   if (!link) return;
@@ -374,19 +357,18 @@ $("#proj").addEventListener("click", event => {
   if (target) showDiagram(target);
 });
 
-/* Central de documentos, sem links para arquivos inexistentes. */
+/* Central de documentos; links existem apenas para arquivos publicados. */
 $("#certs").innerHTML = DOCUMENTS.map(documentItem => {
-  const documentPath = documentItem.path || (documentItem.kind === "CURRÍCULO PDF" ? PERFIL.curriculo : "");
-  const documentAction = documentPath ? "Visualizar ou baixar" : documentItem.action;
+  const documentPath = documentItem.path || (documentItem.kind === "CURRÍCULO IMPRIMÍVEL" ? PERFIL.curriculo : "");
   return `
-  <article class="document-item">
-    <span class="document-icon">${escapeHTML(documentItem.icon)}</span>
-    <span class="document-type">${escapeHTML(documentItem.kind)}</span>
+  <article class="document-card">
+    <span class="document-icon" aria-hidden="true">${escapeHTML(documentItem.icon)}</span>
+    <span class="document-kind">${escapeHTML(documentItem.kind)}</span>
     <h3>${escapeHTML(documentItem.title)}</h3>
     <p>${escapeHTML(documentItem.description)}</p>
     ${documentPath
-      ? `<a href="${escapeHTML(documentPath)}" target="_blank" rel="noopener">${escapeHTML(documentAction)} <span aria-hidden="true">↗</span></a>`
-      : `<span class="document-missing" aria-disabled="true">${escapeHTML(documentAction)}</span>`}
+      ? `<a href="${escapeHTML(documentPath)}" target="_blank" rel="noopener">${escapeHTML(documentItem.action)} <span aria-hidden="true">↗</span></a>`
+      : `<span class="document-missing" aria-disabled="true">${escapeHTML(documentItem.action)}</span>`}
   </article>`;
 }).join("");
 
@@ -510,23 +492,21 @@ const metric = {
 function chart(values, className) {
   const high = Math.max(...values) * 1.15;
   const points = values.map((value, index) => `${(index * 320 / (values.length - 1)).toFixed(1)},${(94 - value / high * 82).toFixed(1)}`).join(" ");
-  return `<svg class="monitor-chart" viewBox="0 0 320 100" preserveAspectRatio="none" aria-hidden="true"><path class="${className}" d="M${points.replaceAll(" ", " L")}"/></svg>`;
+  return `<svg class="monitor-chart" viewBox="0 0 320 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="24" x2="320" y2="24"/><line x1="0" y1="58" x2="320" y2="58"/><path class="${className}" d="M${points.replaceAll(" ", " L")}"/></svg>`;
 }
 function renderMonitor() {
   const currentIn = metric.incoming.at(-1);
   const currentOut = metric.outgoing.at(-1);
   const currentLatency = metric.latency.at(-1);
-  const gauge = (value, label) => {
-    const circumference = 157;
-    return `<div class="resource-gauge"><svg viewBox="0 0 80 80" role="img" aria-label="${label} simulado: ${Math.round(value)} por cento"><circle class="gauge-track" cx="40" cy="40" r="25"/><circle class="gauge-value" cx="40" cy="40" r="25" stroke-dasharray="${(circumference * value / 100).toFixed(1)} ${circumference}" transform="rotate(-90 40 40)"/><text x="40" y="44">${Math.round(value)}%</text></svg><span>${label}</span></div>`;
-  };
+  const bandwidth = (name, value) => `<div class="bandwidth-row"><span>${name}</span><div><i style="width:${value}%"></i></div><b>${value}%</b></div>`;
+  const resource = (name, value) => `<div class="resource-row"><span>${name}<b>${Math.round(value)}%</b></span><div><i style="width:${value}%"></i></div></div>`;
   $("#dash").innerHTML = `
-    <article class="monitor-panel traffic-panel"><div class="monitor-panel-head"><h3>Tráfego de rede</h3><span>DEMONSTRAÇÃO</span></div>${chart(metric.incoming, "chart-cyan")}${chart(metric.outgoing, "chart-blue")}<div class="chart-legend"><span>Entrada <b>${currentIn.toFixed(1)} Mbps</b></span><span>Saída <b>${currentOut.toFixed(1)} Mbps</b></span></div></article>
-    <article class="monitor-panel"><div class="monitor-panel-head"><h3>Latência & perda</h3><span>SIMULADO</span></div><div class="monitor-stat">${currentLatency.toFixed(0)}<small>ms</small></div>${chart(metric.latency, "chart-cyan")}<p class="monitor-note">Perda de pacotes estimada <b>${metric.packetLoss.toFixed(1).replace(".", ",")}%</b></p></article>
-    <article class="monitor-panel"><div class="monitor-panel-head"><h3>Disponibilidade</h3><span>SIMULADO</span></div><div class="availability-value">${metric.uptime.toFixed(1).replace(".", ",")}<small>%</small></div><p class="monitor-note">Indicador visual de demonstração</p><div class="availability-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
-    <article class="monitor-panel"><div class="monitor-panel-head"><h3>Recursos do sistema</h3><span>SIMULADO</span></div><div class="resource-rings">${gauge(metric.cpu, "CPU")}${gauge(metric.memory, "Memória")}</div><p class="monitor-note">Valores fictícios para demonstração.</p></article>
-    <article class="monitor-panel bandwidth-panel"><div class="monitor-panel-head"><h3>Consumo de banda por segmento</h3><span>SIMULADO</span></div>${["Administrativo", "Assistencial", "Visitantes"].map((name, index) => `<div class="bandwidth-row"><span>${name}</span><div><i style="width:${metric.bandwidth[index]}%"></i></div><b>${metric.bandwidth[index]}%</b></div>`).join("")}</article>
-    <article class="monitor-panel servers-panel"><div class="monitor-panel-head"><h3>Servidores & equipamentos</h3><span>DEMONSTRAÇÃO</span></div><ul>${metric.servers.map(([name, state]) => `<li><span><i></i>${name}</span><b>${state}</b></li>`).join("")}</ul></article>`;
+    <article class="monitor-panel"><div class="monitor-panel-head"><h3>Disponibilidade da rede</h3><span>SIMULADO</span></div><div class="monitor-value">${metric.uptime.toFixed(1).replace(".", ",")}<small class="monitor-unit">%</small></div><p>Indicador fictício, sem coleta de telemetria.</p><div class="availability-bars" aria-hidden="true">${Array.from({ length: 14 }, () => "<i></i>").join("")}</div></article>
+    <article class="monitor-panel"><div class="monitor-panel-head"><h3>Latência e perda</h3><span>SIMULADO</span></div><div class="monitor-value">${currentLatency.toFixed(0)}<small class="monitor-unit">ms</small></div>${chart(metric.latency, "chart-cyan")}<p>Perda ilustrativa: ${metric.packetLoss.toFixed(1).replace(".", ",")}%</p></article>
+    <article class="monitor-panel"><div class="monitor-panel-head"><h3>Tráfego de rede</h3><span>SIMULADO</span></div>${chart(metric.incoming, "chart-cyan")}<div class="chart-legend"><span>Entrada <b>${currentIn.toFixed(1)} Mbps</b></span><span>Saída <b>${currentOut.toFixed(1)} Mbps</b></span></div><p>Valores de demonstração.</p></article>
+    <article class="monitor-panel"><div class="monitor-panel-head"><h3>Servidores e equipamentos</h3><span>SIMULADO</span></div><ul class="server-list">${metric.servers.map(([name]) => `<li><span>${name}</span><b>STATUS FICTÍCIO</b></li>`).join("")}</ul><p>Nenhum equipamento real é consultado.</p></article>
+    <article class="monitor-panel"><div class="monitor-panel-head"><h3>Recursos do sistema</h3><span>SIMULADO</span></div><div class="resource-list">${resource("CPU", metric.cpu)}${resource("Memória", metric.memory)}</div><p>Valores fictícios para demonstração.</p></article>
+    <article class="monitor-panel"><div class="monitor-panel-head"><h3>Distribuição por segmento</h3><span>SIMULADO</span></div>${["Administrativo", "Assistencial", "Visitantes"].map((name, index) => bandwidth(name, metric.bandwidth[index])).join("")}<p>Distribuição ilustrativa, sem medição real.</p></article>`;
 }
 function updateMonitor() {
   metric.incoming.push(fluctuate(metric.incoming.at(-1), 16, 94, 12));
@@ -557,7 +537,7 @@ function setMotion(enabled) {
   });
   if (enabled) startTerminalDemo();
   else stopTerminalDemo();
-  if (enabled && !reducedMotion) monitorTimer = setInterval(updateMonitor, 2000);
+  if (enabled && !reducedMotion && !document.hidden) monitorTimer = setInterval(updateMonitor, 2000);
 }
 if (reducedMotion) {
   document.body.classList.add("motion-paused");
